@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | ShopZone</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --border: #dfe3e8;
+      --text: #1c1e21;
+      --muted: #5c6470;
+      --nav-bg: #131921;
+      --nav-text: #ffffff;
+      --accent: #f08804;
+      --accent-hover: #d97706;
+      --primary: #0f62fe;
+      --danger: #c62828;
+      --success: #1b7a3d;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .navbar {
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      padding: 0 24px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: #d6dbe1;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #232f3e;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #111;
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .page-header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-link {
+      background: none;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-link:hover {
+      background-color: #eef1f5;
+    }
+
+    .cart-grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Cart items */
+    .cart-list {
+      padding: 8px 20px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 6px;
+      background: #f1f3f6;
+      border: 1px solid #e5e8ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .thumb svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    .item-meta h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .item-cat {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: capitalize;
+      margin-bottom: 6px;
+    }
+
+    .stock-tag {
+      font-size: 0.8rem;
+      color: var(--success);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    .qty-box button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .qty-box button:hover {
+      background: #e9ecef;
+    }
+
+    .qty-box span {
+      min-width: 32px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .text-action {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .text-action:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .text-action.remove:hover {
+      color: var(--danger);
+    }
+
+    .item-price {
+      text-align: right;
+      min-width: 105px;
+    }
+
+    .line-total {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .unit-price {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .empty-state h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .empty-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Summary panel */
+    .summary {
+      padding: 20px;
+      position: sticky;
+      top: 82px;
+    }
+
+    .summary h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shipping-note {
+      background: #eef6ff;
+      color: #1849a9;
+      font-size: 0.82rem;
+      padding: 9px 11px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .shipping-note.free {
+      background: #ecfdf3;
+      color: var(--success);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .summary-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .summary-row.discount strong {
+      color: var(--success);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .promo-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .promo-form input {
+      flex: 1;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+    }
+
+    .promo-form button {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: #f4f5f7;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .promo-form button:hover {
+      background: #e6e8ec;
+    }
+
+    .promo-msg {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .promo-msg.ok {
+      color: var(--success);
+    }
+
+    .promo-msg.err {
+      color: var(--danger);
+    }
+
+    .promo-hints {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #111;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Saved for later & Recommendations */
+    .section-block {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mini-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mini-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      background: #f1f3f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-thumb svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .mini-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .mini-reason {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .mini-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid #eef0f3;
+    }
+
+    .mini-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: #e9ecef;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 10px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .order-box {
+      background: #f4f6f8;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--nav-bg);
+      color: #b8c0cc;
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    @media (max-width: 860px) {
+      .cart-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary {
+        position: static;
+      }
+
+      .nav-links a.hide-mobile {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .cart-item {
+        grid-template-columns: 72px 1fr;
+      }
+
+      .thumb {
+        width: 72px;
+        height: 72px;
+      }
+
+      .item-price {
+        grid-column: 1 / -1;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">Shop<span>Zone</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="hide-mobile">Home</a>
+      <a href="deals.html" class="hide-mobile">Deals</a>
+      <a href="electronics.html" class="hide-mobile">Electronics</a>
+      <a href="orders.html" class="hide-mobile">Orders</a>
+      <a href="cart.html" class="cart-pill active">
+        Cart <span class="cart-count" id="navCartCount">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Shopping Cart</h1>
+      <div class="header-actions">
+        <button type="button" class="btn-link" id="loadDemoBtn">Load Demo Items</button>
+        <button type="button" class="btn-link" id="clearCartBtn">Clear Cart</button>
+      </div>
+    </div>
+
+    <div class="cart-grid">
+      <section class="card cart-list" id="cartList" aria-label="Cart items"></section>
+
+      <aside class="card summary" aria-label="Order summary">
+        <h2>Order Summary</h2>
+        <div class="shipping-note" id="shippingNote"></div>
+
+        <div class="summary-row">
+          <span>Items (<span id="summaryCount">0</span>)</span>
+          <strong id="subtotalVal">₹0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <strong id="shippingVal">₹0</strong>
+        </div>
+        <div class="summary-row discount" id="discountRow" style="display: none;">
+          <span>Promo Discount</span>
+          <strong id="discountVal">-₹0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Estimated GST (18%)</span>
+          <strong id="taxVal">₹0</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="totalVal">₹0</span>
+        </div>
+
+        <form class="promo-form" id="promoForm">
+          <input type="text" id="promoInput" placeholder="Promo code" autocomplete="off" />
+          <button type="submit">Apply</button>
+        </form>
+        <div class="promo-msg" id="promoMsg"></div>
+        <div class="promo-hints">Try: SHOP10, SAVE200, or FREESHIP</div>
+
+        <button type="button" class="btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+      </aside>
+    </div>
+
+    <section class="section-block" id="savedSection" style="display: none;">
+      <h2 class="section-title">Saved for Later</h2>
+      <div class="card-grid" id="savedGrid"></div>
+    </section>
+
+    <section class="section-block" id="recSection">
+      <h2 class="section-title">Frequently Bought Together</h2>
+      <div class="card-grid" id="recGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Order Placed</h3>
+      <p>Your ShopZone order has been confirmed. A summary is shown below.</p>
+      <div class="order-box" id="orderReceipt"></div>
+      <button type="button" class="btn-primary" id="closeModalBtn">Continue Shopping</button>
+    </div>
+  </div>
+
+  <footer>
+    ShopZone E-Commerce &middot; Built for Debuggerzz Club
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "shopzone_cart_state_v1";
+    const FREE_SHIPPING_MIN = 999;
+    const SHIPPING_FEE = 79;
+    const GST_RATE = 0.18;
+
+    const ICONS = {
+      laptop: `<svg viewBox="0 0 64 64" fill="none" stroke="#334155" stroke-width="2.5"><rect x="10" y="14" width="44" height="28" rx="3" fill="#e2e8f0"/><path d="M4 46h56l-4 4H8l-4-4z" fill="#cbd5e1"/></svg>`,
+      headphones: `<svg viewBox="0 0 64 64" fill="none" stroke="#334155" stroke-width="2.5"><path d="M14 36v-4a18 18 0 0 1 36 0v4"/><rect x="10" y="34" width="9" height="16" rx="4" fill="#cbd5e1"/><rect x="45" y="34" width="9" height="16" rx="4" fill="#cbd5e1"/></svg>`,
+      mouse: `<svg viewBox="0 0 64 64" fill="none" stroke="#334155" stroke-width="2.5"><rect x="20" y="10" width="24" height="44" rx="12" fill="#e2e8f0"/><line x1="32" y1="10" x2="32" y2="26"/><line x1="20" y1="26" x2="44" y2="26"/></svg>`,
+      hub: `<svg viewBox="0 0 64 64" fill="none" stroke="#334155" stroke-width="2.5"><rect x="10" y="24" width="44" height="16" rx="3" fill="#e2e8f0"/><rect x="16" y="30" width="6" height="4" fill="#475569"/><rect x="26" y="30" width="6" height="4" fill="#475569"/><rect x="36" y="30" width="6" height="4" fill="#475569"/></svg>`,
+      watch: `<svg viewBox="0 0 64 64" fill="none" stroke="#334155" stroke-width="2.5"><rect x="22" y="8" width="20" height="10" rx="2" fill="#cbd5e1"/><rect x="22" y="46" width="20" height="10" rx="2" fill="#cbd5e1"/><rect x="17" y="17" width="30" height="30" rx="7" fill="#e2e8f0"/><path d="M32 25v8l5 3"/></svg>`,
+      bag: `<svg viewBox="0 0 64 64" fill="none" stroke="#334155" stroke-width="2.5"><rect x="14" y="20" width="36" height="34" rx="4" fill="#e2e8f0"/><path d="M24 20v-4a8 8 0 0 1 16 0v4"/></svg>`
+    };
+
+    const CATALOG = [
+      { id: "lap-01", name: "AeroBook 15 Laptop (16GB / 512GB)", category: "laptops", tags: ["laptop", "work", "usb-c", "tech"], price: 52999, icon: "laptop" },
+      { id: "aud-01", name: "Pulse ANC Wireless Headphones", category: "audio", tags: ["audio", "wireless", "work", "tech"], price: 3499, icon: "headphones" },
+      { id: "acc-01", name: "Ergo Wireless Mouse", category: "accessories", tags: ["laptop", "work", "wireless", "tech"], price: 899, icon: "mouse" },
+      { id: "acc-02", name: "7-in-1 USB-C Multiport Hub", category: "accessories", tags: ["laptop", "usb-c", "work", "tech"], price: 1499, icon: "hub" },
+      { id: "acc-03", name: "Water-Resistant 15.6\" Laptop Sleeve", category: "accessories", tags: ["laptop", "travel", "work"], price: 799, icon: "bag" },
+      { id: "wat-01", name: "FitTrack Pro Smartwatch", category: "wearables", tags: ["wireless", "travel", "tech"], price: 2799, icon: "watch" }
+    ];
+
+    const PROMOS = {
+      SHOP10: { type: "percent", value: 0.1, label: "10% off applied (SHOP10)" },
+      SAVE200: { type: "flat", value: 200, minSubtotal: 1500, label: "₹200 off applied (SAVE200)" },
+      FREESHIP: { type: "shipping", value: 0, label: "Free shipping applied (FREESHIP)" }
+    };
+
+    const DEFAULT_STATE = {
+      items: [
+        { ...CATALOG[0], qty: 1 },
+        { ...CATALOG[1], qty: 1 }
+      ],
+      saved: [],
+      promoCode: ""
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          items: Array.isArray(parsed.items) ? parsed.items : [],
+          saved: Array.isArray(parsed.saved) ? parsed.saved : [],
+          promoCode: typeof parsed.promoCode === "string" ? parsed.promoCode : ""
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatINR(amount) {
+      return "₹" + Math.round(amount).toLocaleString("en-IN");
+    }
+
+    function calculateTotals() {
+      const itemCount = state.items.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      let discount = 0;
+      const promo = PROMOS[state.promoCode];
+      if (promo && subtotal > 0) {
+        if (promo.type === "percent") {
+          discount = Math.round(subtotal * promo.value);
+        } else if (promo.type === "flat" && subtotal >= promo.minSubtotal) {
+          discount = promo.value;
+        }
+      }
+
+      const qualifiesFreeShip = subtotal === 0 || subtotal >= FREE_SHIPPING_MIN || state.promoCode === "FREESHIP";
+      const shipping = qualifiesFreeShip ? 0 : SHIPPING_FEE;
+      const taxable = Math.max(0, subtotal - discount);
+      const tax = Math.round(taxable * GST_RATE);
+      const total = taxable + tax + shipping;
+
+      return { itemCount, subtotal, discount, shipping, tax, total };
+    }
+
+    // Score catalog items not in cart by tag overlap with current cart items
+    function getRecommendations() {
+      const inCartIds = new Set(state.items.map(i => i.id));
+      const cartTags = new Set(state.items.flatMap(i => i.tags || []));
+
+      return CATALOG
+        .filter(prod => !inCartIds.has(prod.id))
+        .map(prod => {
+          const overlap = (prod.tags || []).filter(t => cartTags.has(t)).length;
+          const union = new Set([...(prod.tags || []), ...cartTags]).size || 1;
+          const score = cartTags.size ? overlap / union : 0;
+          return { prod, score, overlap };
+        })
+        .sort((a, b) => b.score - a.score || a.prod.price - b.prod.price)
+        .slice(0, 4);
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cartList");
+
+      if (state.items.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <h2>Your cart is empty</h2>
+            <p>Add items from the store or load demo products to test the cart.</p>
+            <div class="empty-actions">
+              <a href="index.html" class="btn-link">Browse Store</a>
+              <button type="button" class="btn-link" onclick="resetDemo()">Load Demo Items</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.items.map(item => `
+        <article class="cart-item">
+          <div class="thumb">${ICONS[item.icon] || ICONS.bag}</div>
+          <div class="item-meta">
+            <h3>${item.name}</h3>
+            <div class="item-cat">${item.category}</div>
+            <div class="stock-tag">In Stock</div>
+            <div class="item-controls">
+              <div class="qty-box" aria-label="Quantity">
+                <button type="button" onclick="updateQty('${item.id}', -1)" aria-label="Decrease quantity">&minus;</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="updateQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="text-action" onclick="saveForLater('${item.id}')">Save for later</button>
+              <button type="button" class="text-action remove" onclick="removeItem('${item.id}')">Remove</button>
+            </div>
+          </div>
+          <div class="item-price">
+            <div class="line-total">${formatINR(item.price * item.qty)}</div>
+            <div class="unit-price">${formatINR(item.price)} each</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSummary() {
+      const t = calculateTotals();
+      document.getElementById("navCartCount").textContent = t.itemCount;
+      document.getElementById("summaryCount").textContent = t.itemCount;
+      document.getElementById("subtotalVal").textContent = formatINR(t.subtotal);
+      document.getElementById("shippingVal").textContent = t.shipping === 0 ? "Free" : formatINR(t.shipping);
+      document.getElementById("taxVal").textContent = formatINR(t.tax);
+      document.getElementById("totalVal").textContent = formatINR(t.total);
+
+      const discountRow = document.getElementById("discountRow");
+      if (t.discount > 0) {
+        discountRow.style.display = "flex";
+        document.getElementById("discountVal").textContent = "-" + formatINR(t.discount);
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      const shipNote = document.getElementById("shippingNote");
+      if (t.subtotal === 0) {
+        shipNote.className = "shipping-note";
+        shipNote.textContent = `Free shipping on orders above ${formatINR(FREE_SHIPPING_MIN)}.`;
+      } else if (t.shipping === 0) {
+        shipNote.className = "shipping-note free";
+        shipNote.textContent = "Your order qualifies for free delivery.";
+      } else {
+        const diff = FREE_SHIPPING_MIN - t.subtotal;
+        shipNote.className = "shipping-note";
+        shipNote.textContent = `Add ${formatINR(diff)} more for free delivery.`;
+      }
+
+      document.getElementById("checkoutBtn").disabled = state.items.length === 0;
+    }
+
+    function renderSaved() {
+      const section = document.getElementById("savedSection");
+      const grid = document.getElementById("savedGrid");
+
+      if (state.saved.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      grid.innerHTML = state.saved.map(item => `
+        <div class="mini-card">
+          <div class="mini-top">
+            <div class="mini-thumb">${ICONS[item.icon] || ICONS.bag}</div>
+            <div class="mini-info">
+              <h4>${item.name}</h4>
+              <div class="mini-reason">${item.category}</div>
+            </div>
+          </div>
+          <div class="mini-bottom">
+            <span class="mini-price">${formatINR(item.price)}</span>
+            <button type="button" class="btn-sm" onclick="moveToCart('${item.id}')">Move to Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderRecommendations() {
+      const grid = document.getElementById("recGrid");
+      const recs = getRecommendations();
+
+      grid.innerHTML = recs.map(({ prod, overlap }) => `
+        <div class="mini-card">
+          <div class="mini-top">
+            <div class="mini-thumb">${ICONS[prod.icon] || ICONS.bag}</div>
+            <div class="mini-info">
+              <h4>${prod.name}</h4>
+              <div class="mini-reason">${overlap > 0 ? "Matches items in your cart" : "Popular accessory"}</div>
+            </div>
+          </div>
+          <div class="mini-bottom">
+            <span class="mini-price">${formatINR(prod.price)}</span>
+            <button type="button" class="btn-sm" onclick="addToCart('${prod.id}')">+ Add</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderCart();
+      renderSummary();
+      renderSaved();
+      renderRecommendations();
+      saveState();
+    }
+
+    function updateQty(id, delta) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.items = state.items.filter(i => i.id !== id);
+      }
+      renderAll();
+    }
+
+    function removeItem(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      renderAll();
+    }
+
+    function saveForLater(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      state.items = state.items.filter(i => i.id !== id);
+      if (!state.saved.some(s => s.id === id)) {
+        state.saved.push({ ...item, qty: 1 });
+      }
+      renderAll();
+    }
+
+    function moveToCart(id) {
+      const item = state.saved.find(i => i.id === id);
+      if (!item) return;
+      state.saved = state.saved.filter(i => i.id !== id);
+      addToCart(id);
+    }
+
+    function addToCart(id) {
+      const existing = state.items.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const prod = CATALOG.find(p => p.id === id);
+        if (prod) state.items.push({ ...prod, qty: 1 });
+      }
+      renderAll();
+    }
+
+    function resetDemo() {
+      state = structuredClone(DEFAULT_STATE);
+      document.getElementById("promoInput").value = "";
+      document.getElementById("promoMsg").textContent = "";
+      renderAll();
+    }
+
+    document.getElementById("loadDemoBtn").addEventListener("click", resetDemo);
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.items = [];
+      state.promoCode = "";
+      document.getElementById("promoInput").value = "";
+      document.getElementById("promoMsg").textContent = "";
+      renderAll();
+    });
+
+    document.getElementById("promoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("promoInput");
+      const msg = document.getElementById("promoMsg");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        state.promoCode = "";
+        msg.className = "promo-msg";
+        msg.textContent = "Promo code cleared.";
+        renderAll();
+        return;
+      }
+
+      const promo = PROMOS[code];
+      const { subtotal } = calculateTotals();
+
+      if (!promo) {
+        msg.className = "promo-msg err";
+        msg.textContent = "Invalid code. Try SHOP10, SAVE200, or FREESHIP.";
+        return;
+      }
+
+      if (promo.minSubtotal && subtotal < promo.minSubtotal) {
+        msg.className = "promo-msg err";
+        msg.textContent = `Minimum order of ${formatINR(promo.minSubtotal)} required for ${code}.`;
+        return;
+      }
+
+      state.promoCode = code;
+      msg.className = "promo-msg ok";
+      msg.textContent = promo.label;
+      renderAll();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const t = calculateTotals();
+      const orderId = "SZ-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("orderReceipt").innerHTML = `
+        <div><strong>Order ID:</strong> ${orderId}</div>
+        <div><strong>Items:</strong> ${t.itemCount}</div>
+        <div><strong>Amount Paid:</strong> ${formatINR(t.total)}</div>
+      `;
+      document.getElementById("checkoutModal").classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("checkoutModal").classList.remove("open");
+      state.items = [];
+      state.promoCode = "";
+      document.getElementById("promoInput").value = "";
+      document.getElementById("promoMsg").textContent = "";
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - ShopZone</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .cart-item .img-placeholder {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.4rem 0 0.75rem;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-btn {
+      padding: 0.25rem 0.65rem;
+      min-width: 32px;
+    }
+
+    .qty-value {
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .summary-table {
+      width: 100%;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .summary-table td:last-child,
+    .summary-table th:last-child {
+      text-align: right;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .demo-note {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .checkout-msg {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .checkout-msg.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">ShopZone</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="deals.html">Deals</a>
+      <a href="electronics.html">Electronics</a>
+      <a href="orders.html">Orders</a>
+      <a href="cart.html">Cart (<span id="nav-count">4</span>)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Your Shopping Cart</h1>
+      <p>Review your selected items, update quantities, and check your order total.</p>
+      <div class="chips">
+        <span class="badge">Free Delivery above &#8377;999</span>
+        <span class="badge">10% Student Discount Applied</span>
+        <span class="badge">Educational Demo</span>
+      </div>
+    </section>
+
+    <div class="cart-layout">
+      <section aria-label="Cart items">
+        <h2 class="section-title">Cart Items (<span id="item-count">3</span>)</h2>
+        <div class="grid cart-items" id="cart-list">
+          <article class="card cart-item" data-price="2499" data-qty="1">
+            <div class="img-placeholder">Wireless Headphones</div>
+            <div>
+              <div class="item-header">
+                <h3>StudioSound Wireless Headphones</h3>
+                <span class="badge">In Stock</span>
+              </div>
+              <div class="item-meta">
+                <span class="price">&#8377;2,499</span>
+                <span class="old-price">&#8377;3,499</span>
+                <span class="rating">&#9733; 4.6</span>
+              </div>
+              <div class="item-actions">
+                <div class="qty-controls">
+                  <button type="button" class="btn-outline qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
+                  <span class="qty-value">1</span>
+                  <button type="button" class="btn-outline qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
+                </div>
+                <div>
+                  <span>Item Total: <strong class="price item-total">&#8377;2,499</strong></span>
+                  <button type="button" class="btn-outline" onclick="removeItem(this)">Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card cart-item" data-price="1899" data-qty="1">
+            <div class="img-placeholder">Mechanical Keyboard</div>
+            <div>
+              <div class="item-header">
+                <h3>KeyPro Compact Mechanical Keyboard</h3>
+                <span class="badge">In Stock</span>
+              </div>
+              <div class="item-meta">
+                <span class="price">&#8377;1,899</span>
+                <span class="old-price">&#8377;2,499</span>
+                <span class="rating">&#9733; 4.5</span>
+              </div>
+              <div class="item-actions">
+                <div class="qty-controls">
+                  <button type="button" class="btn-outline qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
+                  <span class="qty-value">1</span>
+                  <button type="button" class="btn-outline qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
+                </div>
+                <div>
+                  <span>Item Total: <strong class="price item-total">&#8377;1,899</strong></span>
+                  <button type="button" class="btn-outline" onclick="removeItem(this)">Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card cart-item" data-price="799" data-qty="2">
+            <div class="img-placeholder">65W USB-C Charger</div>
+            <div>
+              <div class="item-header">
+                <h3>VoltFast 65W USB-C Charger &amp; Cable</h3>
+                <span class="badge">28% Off</span>
+              </div>
+              <div class="item-meta">
+                <span class="price">&#8377;799</span>
+                <span class="old-price">&#8377;1,199</span>
+                <span class="rating">&#9733; 4.4</span>
+              </div>
+              <div class="item-actions">
+                <div class="qty-controls">
+                  <button type="button" class="btn-outline qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
+                  <span class="qty-value">2</span>
+                  <button type="button" class="btn-outline qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
+                </div>
+                <div>
+                  <span>Item Total: <strong class="price item-total">&#8377;1,598</strong></span>
+                  <button type="button" class="btn-outline" onclick="removeItem(this)">Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="form-card" aria-label="Price summary">
+        <h2 class="section-title">Price Summary</h2>
+        <table class="table summary-table">
+          <tbody>
+            <tr>
+              <td>Subtotal</td>
+              <td id="subtotal">&#8377;5,996</td>
+            </tr>
+            <tr>
+              <td>Discount (10%)</td>
+              <td id="discount">-&#8377;600</td>
+            </tr>
+            <tr>
+              <td>Delivery</td>
+              <td id="delivery">&#8377;0 (Free)</td>
+            </tr>
+            <tr>
+              <th>Grand Total</th>
+              <th id="grand-total">&#8377;5,396</th>
+            </tr>
+          </tbody>
+        </table>
+        <button type="button" class="btn checkout-btn" id="checkout-btn" onclick="checkoutDemo()">Proceed to Checkout</button>
+        <p class="demo-note">Demo cart only &mdash; no real payment is processed.</p>
+        <div class="card checkout-msg" id="checkout-msg">
+          Demo checkout complete! No real payment was charged.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ShopZone &mdash; Student E-Commerce Learning Project | <a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    function formatRupees(amount) {
+      return "\u20B9" + amount.toLocaleString("en-IN");
+    }
+
+    function updateSummary() {
+      const items = document.querySelectorAll("#cart-list .cart-item");
+      let subtotal = 0;
+      let totalQty = 0;
+
+      items.forEach(function (item) {
+        const price = Number(item.dataset.price);
+        const qty = Number(item.dataset.qty);
+        const itemTotal = price * qty;
+        subtotal += itemTotal;
+        totalQty += qty;
+        item.querySelector(".qty-value").textContent = qty;
+        item.querySelector(".item-total").textContent = formatRupees(itemTotal);
+      });
+
+      const discount = Math.round(subtotal * 0.10);
+      const delivery = subtotal === 0 || subtotal >= 999 ? 0 : 60;
+      const grandTotal = subtotal - discount + delivery;
+
+      document.getElementById("item-count").textContent = items.length;
+      document.getElementById("nav-count").textContent = totalQty;
+      document.getElementById("subtotal").textContent = formatRupees(subtotal);
+      document.getElementById("discount").textContent = "-" + formatRupees(discount);
+      document.getElementById("delivery").textContent = delivery === 0 ? "\u20B90 (Free)" : formatRupees(delivery);
+      document.getElementById("grand-total").textContent = formatRupees(grandTotal);
+      document.getElementById("checkout-btn").disabled = items.length === 0;
+    }
+
+    function changeQty(btn, delta) {
+      const item = btn.closest(".cart-item");
+      const nextQty = Number(item.dataset.qty) + delta;
+      if (nextQty <= 0) {
+        item.remove();
+      } else {
+        item.dataset.qty = nextQty;
+      }
+      updateSummary();
+    }
+
+    function removeItem(btn) {
+      btn.closest(".cart-item").remove();
+      updateSummary();
+    }
+
+    function checkoutDemo() {
+      const msg = document.getElementById("checkout-msg");
+      msg.classList.add("show");
+    }
+  </script>
+</body>
+</html>

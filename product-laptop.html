@@ -1,0 +1,416 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone | Laptops</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .laptop-hero {
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 12px;
+            background: #f1f5f9;
+            margin-bottom: 35px;
+        }
+
+        .laptop-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .laptop-hero p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .laptop-section {
+            margin: 40px 0;
+        }
+
+        .laptop-details {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .laptop-details li {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.92rem;
+        }
+
+        .laptop-details strong {
+            color: #334155;
+        }
+
+        .laptop-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .laptop-card .img-placeholder {
+            min-height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #475569;
+            border-radius: 8px;
+        }
+
+        .laptop-card h3 {
+            margin: 15px 0 8px;
+        }
+
+        .laptop-card .rating {
+            margin: 8px 0;
+        }
+
+        .laptop-card .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .laptop-card .old-price {
+            margin-left: 8px;
+            color: #888;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        .laptop-card .btn {
+            display: inline-block;
+            text-align: center;
+            margin-top: auto;
+            text-decoration: none;
+        }
+
+        .laptop-card .badge {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .laptop-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .laptop-chips span {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .laptop-hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .laptop-section {
+                margin: 25px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="brand">ShopZone</a>
+
+            <nav class="site-nav">
+                <a href="index.html">Home</a>
+                <a href="laptops.html">Laptops</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero laptop-hero">
+            <h1>Explore Laptops</h1>
+            <p>
+                Find the perfect laptop for studying, office work,
+                programming and gaming at affordable prices.
+            </p>
+
+            <div class="laptop-chips chips">
+                <span>Student Laptops</span>
+                <span>Office Laptops</span>
+                <span>Gaming Laptops</span>
+            </div>
+        </section>
+
+        <!-- Student Laptops -->
+        <section class="laptop-section">
+            <h2 class="section-title">Student Laptops</h2>
+            <p>Affordable and reliable laptops for students, online classes and everyday learning.</p>
+
+            <div class="grid">
+
+                <article class="card laptop-card">
+                    <span class="badge">Best for Students</span>
+                    <div class="img-placeholder">Student Laptop A</div>
+
+                    <h3>Everyday Student Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> Intel Core i3 (12th Gen)</li>
+                        <li><strong>RAM:</strong> 8GB DDR4</li>
+                        <li><strong>SSD:</strong> 512GB</li>
+                        <li><strong>Screen:</strong> 15.6-inch FHD</li>
+                    </ul>
+
+                    <div class="rating">★★★★☆ 4.2/5</div>
+
+                    <div class="price">
+                        ₹34,999
+                        <span class="old-price">₹42,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn">View Product</a>
+                </article>
+
+                <article class="card laptop-card">
+                    <span class="badge">Budget Friendly</span>
+                    <div class="img-placeholder">Student Laptop B</div>
+
+                    <h3>Smart Learning Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> AMD Ryzen 3</li>
+                        <li><strong>RAM:</strong> 8GB DDR4</li>
+                        <li><strong>SSD:</strong> 256GB</li>
+                        <li><strong>Screen:</strong> 14-inch FHD</li>
+                    </ul>
+
+                    <div class="rating">★★★★☆ 4.0/5</div>
+
+                    <div class="price">
+                        ₹29,999
+                        <span class="old-price">₹35,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+                <article class="card laptop-card">
+                    <span class="badge">Lightweight</span>
+                    <div class="img-placeholder">Student Laptop C</div>
+
+                    <h3>Portable Study Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> Intel Core i5 (12th Gen)</li>
+                        <li><strong>RAM:</strong> 8GB DDR4</li>
+                        <li><strong>SSD:</strong> 512GB</li>
+                        <li><strong>Screen:</strong> 14-inch FHD</li>
+                    </ul>
+
+                    <div class="rating">★★★★★ 4.5/5</div>
+
+                    <div class="price">
+                        ₹44,999
+                        <span class="old-price">₹49,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Office Laptops -->
+        <section class="laptop-section">
+            <h2 class="section-title">Office Laptops</h2>
+            <p>Powerful and productive laptops for professionals, businesses and multitasking.</p>
+
+            <div class="grid">
+
+                <article class="card laptop-card">
+                    <span class="badge">Popular Choice</span>
+                    <div class="img-placeholder">Office Laptop A</div>
+
+                    <h3>Professional Work Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> Intel Core i5 (13th Gen)</li>
+                        <li><strong>RAM:</strong> 16GB DDR4</li>
+                        <li><strong>SSD:</strong> 512GB</li>
+                        <li><strong>Screen:</strong> 15.6-inch FHD</li>
+                    </ul>
+
+                    <div class="rating">★★★★★ 4.6/5</div>
+
+                    <div class="price">
+                        ₹59,999
+                        <span class="old-price">₹67,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+                <article class="card laptop-card">
+                    <span class="badge">Business Choice</span>
+                    <div class="img-placeholder">Office Laptop B</div>
+
+                    <h3>Business Performance Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> AMD Ryzen 5</li>
+                        <li><strong>RAM:</strong> 16GB DDR5</li>
+                        <li><strong>SSD:</strong> 1TB</li>
+                        <li><strong>Screen:</strong> 15.6-inch FHD</li>
+                    </ul>
+
+                    <div class="rating">★★★★☆ 4.4/5</div>
+
+                    <div class="price">
+                        ₹64,999
+                        <span class="old-price">₹72,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+                <article class="card laptop-card">
+                    <span class="badge">Premium</span>
+                    <div class="img-placeholder">Office Laptop C</div>
+
+                    <h3>Advanced Office Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> Intel Core i7 (13th Gen)</li>
+                        <li><strong>RAM:</strong> 16GB DDR5</li>
+                        <li><strong>SSD:</strong> 1TB</li>
+                        <li><strong>Screen:</strong> 16-inch FHD+</li>
+                    </ul>
+
+                    <div class="rating">★★★★★ 4.7/5</div>
+
+                    <div class="price">
+                        ₹84,999
+                        <span class="old-price">₹94,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Gaming Laptops -->
+        <section class="laptop-section">
+            <h2 class="section-title">Gaming Laptops</h2>
+            <p>Enjoy powerful performance, smooth gameplay and immersive entertainment.</p>
+
+            <div class="grid">
+
+                <article class="card laptop-card">
+                    <span class="badge">Gaming Choice</span>
+                    <div class="img-placeholder">Gaming Laptop A</div>
+
+                    <h3>Entry Gaming Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> AMD Ryzen 5</li>
+                        <li><strong>RAM:</strong> 16GB DDR5</li>
+                        <li><strong>SSD:</strong> 512GB</li>
+                        <li><strong>Screen:</strong> 15.6-inch FHD 144Hz</li>
+                    </ul>
+
+                    <div class="rating">★★★★☆ 4.3/5</div>
+
+                    <div class="price">
+                        ₹69,999
+                        <span class="old-price">₹79,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+                <article class="card laptop-card">
+                    <span class="badge">High Performance</span>
+                    <div class="img-placeholder">Gaming Laptop B</div>
+
+                    <h3>Advanced Gaming Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> Intel Core i7 (13th Gen)</li>
+                        <li><strong>RAM:</strong> 16GB DDR5</li>
+                        <li><strong>SSD:</strong> 1TB</li>
+                        <li><strong>Screen:</strong> 15.6-inch FHD 165Hz</li>
+                    </ul>
+
+                    <div class="rating">★★★★★ 4.8/5</div>
+
+                    <div class="price">
+                        ₹99,999
+                        <span class="old-price">₹1,09,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+                <article class="card laptop-card">
+                    <span class="badge">Premium Gaming</span>
+                    <div class="img-placeholder">Gaming Laptop C</div>
+
+                    <h3>Ultimate Gaming Laptop</h3>
+
+                    <ul class="laptop-details">
+                        <li><strong>Processor:</strong> Intel Core i9 (13th Gen)</li>
+                        <li><strong>RAM:</strong> 32GB DDR5</li>
+                        <li><strong>SSD:</strong> 1TB</li>
+                        <li><strong>Screen:</strong> 16-inch QHD 240Hz</li>
+                    </ul>
+
+                    <div class="rating">★★★★★ 4.9/5</div>
+
+                    <div class="price">
+                        ₹1,49,999
+                        <span class="old-price">₹1,59,999</span>
+                    </div>
+
+                    <a href="product-laptop.html" class="btn btn-outline">View Product</a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 ShopZone. Educational E-Commerce Project.</p>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </footer>
+
+</body>
+</html>

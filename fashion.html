@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion for Men, Women and Kids | ShopZone</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* :where() has zero specificity, so matching rules in style.css always win.
+       These are only fallbacks for shared classes. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :where(body) { margin: 0; font-family: system-ui, sans-serif; background: #f7f5fa; color: #241b2f; line-height: 1.5; }
+    :where(.site-header) { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 5%; background: #fff; }
+    :where(.brand) { font-size: 1.5rem; font-weight: 800; color: #6b2d5c; text-decoration: none; }
+    :where(.site-nav) { display: flex; flex-wrap: wrap; gap: 18px; }
+    :where(.site-nav a) { color: #241b2f; text-decoration: none; }
+    :where(.container) { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    :where(.hero) { padding: 48px 24px; border-radius: 16px; text-align: center; color: #fff; }
+    :where(.chips) { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
+    :where(.chips a) { padding: 8px 22px; border: 1px solid #6b2d5c; border-radius: 30px; color: #6b2d5c; text-decoration: none; background: #fff; }
+    :where(.section-title) { margin: 36px 0 16px; }
+    :where(.grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+    :where(.card) { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #fff; border: 1px solid #e7e1ee; border-radius: 12px; }
+    :where(.img-placeholder) { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 10px; text-align: center; background: #ece6f2; color: #5d4e6d; border-radius: 8px; }
+    :where(.badge) { align-self: flex-start; padding: 2px 10px; border-radius: 4px; background: #e3f4ea; color: #17663a; font-size: .85rem; font-weight: 700; }
+    :where(.rating) { color: #8a5a00; font-size: .9rem; }
+    :where(.price) { font-size: 1.25rem; font-weight: 700; }
+    :where(.old-price) { margin-left: 8px; color: #6f6878; }
+    :where(.btn) { display: inline-block; padding: 10px 18px; border: 2px solid #6b2d5c; border-radius: 8px; background: #6b2d5c; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+    :where(.btn-outline) { background: #fff; color: #6b2d5c; }
+    :where(.site-footer) { margin-top: 40px; padding: 24px; text-align: center; background: #241b2f; color: #fff; }
+    :where(.site-footer a) { color: #fff; }
+
+    /* Page-only styles */
+    .season-banner { background: #3d2352 repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.06) 18px 36px); }
+    .season-banner h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); }
+    .card h3, .card p { margin: 0; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .sizes li { min-width: 34px; padding: 3px 8px; border: 1px solid #cfc6d8; border-radius: 6px; text-align: center; font-size: .85rem; }
+    .dots { display: flex; gap: 8px; }
+    .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 1px solid #999; }
+    .card .btn { margin-top: auto; }
+    section[id] { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">ShopZone</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="#men">Men</a>
+      <a href="#women">Women</a>
+      <a href="#kids">Kids</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero season-banner">
+      <h1>Winter Season Sale</h1>
+      <p>Warm layers and everyday favourites for the whole family, up to 50% off.</p>
+      <a class="btn btn-outline" href="#men">Shop the collection</a>
+    </section>
+
+    <nav class="chips" aria-label="Fashion categories">
+      <a href="#men">Men</a>
+      <a href="#women">Women</a>
+      <a href="#kids">Kids</a>
+    </nav>
+
+    <!-- Men -->
+    <section id="men">
+      <h2 class="section-title">Men</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">Classic Cotton Shirt</div>
+          <span class="badge">40% off</span>
+          <h3>Classic Cotton Shirt</h3>
+          <p class="rating">★ 4.3 (212 reviews)</p>
+          <p><span class="price">₹899</span> <del class="old-price">₹1,499</del></p>
+          <ul class="sizes" aria-label="Sizes"><li>S</li><li>M</li><li>L</li><li>XL</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#ffffff" role="img" aria-label="White" title="White"></span>
+            <span class="dot" style="--c:#8ab6e8" role="img" aria-label="Sky blue" title="Sky blue"></span>
+            <span class="dot" style="--c:#222222" role="img" aria-label="Black" title="Black"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">Slim Fit Jeans</div>
+          <span class="badge">40% off</span>
+          <h3>Slim Fit Jeans</h3>
+          <p class="rating">★ 4.1 (348 reviews)</p>
+          <p><span class="price">₹1,199</span> <del class="old-price">₹1,999</del></p>
+          <ul class="sizes" aria-label="Waist sizes"><li>30</li><li>32</li><li>34</li><li>36</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#2b4a78" role="img" aria-label="Dark blue" title="Dark blue"></span>
+            <span class="dot" style="--c:#222222" role="img" aria-label="Black" title="Black"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">Fleece Hoodie</div>
+          <span class="badge">30% off</span>
+          <h3>Fleece Hoodie</h3>
+          <p class="rating">★ 4.5 (176 reviews)</p>
+          <p><span class="price">₹1,049</span> <del class="old-price">₹1,499</del></p>
+          <ul class="sizes" aria-label="Sizes"><li>M</li><li>L</li><li>XL</li><li>XXL</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#8d8d94" role="img" aria-label="Grey" title="Grey"></span>
+            <span class="dot" style="--c:#556b2f" role="img" aria-label="Olive" title="Olive"></span>
+            <span class="dot" style="--c:#7a1f2b" role="img" aria-label="Maroon" title="Maroon"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Women -->
+    <section id="women">
+      <h2 class="section-title">Women</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">Floral Kurti</div>
+          <span class="badge">50% off</span>
+          <h3>Floral Kurti</h3>
+          <p class="rating">★ 4.4 (521 reviews)</p>
+          <p><span class="price">₹699</span> <del class="old-price">₹1,399</del></p>
+          <ul class="sizes" aria-label="Sizes"><li>S</li><li>M</li><li>L</li><li>XL</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#e8849b" role="img" aria-label="Pink" title="Pink"></span>
+            <span class="dot" style="--c:#e3a72f" role="img" aria-label="Mustard" title="Mustard"></span>
+            <span class="dot" style="--c:#1f7a78" role="img" aria-label="Teal" title="Teal"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">Knit Sweater</div>
+          <span class="badge">35% off</span>
+          <h3>Knit Sweater</h3>
+          <p class="rating">★ 4.2 (189 reviews)</p>
+          <p><span class="price">₹1,299</span> <del class="old-price">₹1,999</del></p>
+          <ul class="sizes" aria-label="Sizes"><li>XS</li><li>S</li><li>M</li><li>L</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#f0e6d2" role="img" aria-label="Cream" title="Cream"></span>
+            <span class="dot" style="--c:#b39ddb" role="img" aria-label="Lavender" title="Lavender"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">Denim Jacket</div>
+          <span class="badge">30% off</span>
+          <h3>Denim Jacket</h3>
+          <p class="rating">★ 4.6 (264 reviews)</p>
+          <p><span class="price">₹1,749</span> <del class="old-price">₹2,499</del></p>
+          <ul class="sizes" aria-label="Sizes"><li>S</li><li>M</li><li>L</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#6d93c4" role="img" aria-label="Light blue" title="Light blue"></span>
+            <span class="dot" style="--c:#2b4a78" role="img" aria-label="Dark blue" title="Dark blue"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kids -->
+    <section id="kids">
+      <h2 class="section-title">Kids</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">Dino Print T-Shirt</div>
+          <span class="badge">30% off</span>
+          <h3>Dino Print T-Shirt</h3>
+          <p class="rating">★ 4.3 (97 reviews)</p>
+          <p><span class="price">₹349</span> <del class="old-price">₹499</del></p>
+          <ul class="sizes" aria-label="Age sizes"><li>2-3Y</li><li>4-5Y</li><li>6-7Y</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#f4c430" role="img" aria-label="Yellow" title="Yellow"></span>
+            <span class="dot" style="--c:#4caf50" role="img" aria-label="Green" title="Green"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">Puffer Jacket</div>
+          <span class="badge">40% off</span>
+          <h3>Puffer Jacket</h3>
+          <p class="rating">★ 4.5 (143 reviews)</p>
+          <p><span class="price">₹959</span> <del class="old-price">₹1,599</del></p>
+          <ul class="sizes" aria-label="Age sizes"><li>4-5Y</li><li>6-7Y</li><li>8-9Y</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#d63a3a" role="img" aria-label="Red" title="Red"></span>
+            <span class="dot" style="--c:#2b4a78" role="img" aria-label="Navy" title="Navy"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <div class="img-placeholder">Party Frock</div>
+          <span class="badge">50% off</span>
+          <h3>Party Frock</h3>
+          <p class="rating">★ 4.7 (205 reviews)</p>
+          <p><span class="price">₹799</span> <del class="old-price">₹1,599</del></p>
+          <ul class="sizes" aria-label="Age sizes"><li>2-3Y</li><li>4-5Y</li><li>6-7Y</li><li>8-9Y</li></ul>
+          <div class="dots">
+            <span class="dot" style="--c:#f2a6c2" role="img" aria-label="Pink" title="Pink"></span>
+            <span class="dot" style="--c:#8e5bb5" role="img" aria-label="Purple" title="Purple"></span>
+          </div>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 ShopZone. A student project for learning purposes.</p>
+    <p><a href="index.html">Back to Home</a></p>
+  </footer>
+</body>
+</html>

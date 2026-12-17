@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenix X5 5G Smartphone | ShopZone</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-only styles for the smartphone detail page */
+    .ps-breadcrumb { font-size: 0.9rem; margin: 16px 0; }
+    .ps-breadcrumb a { text-decoration: none; }
+    .ps-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .ps-main-img { min-height: 320px; display: flex; align-items: center; justify-content: center; }
+    .ps-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+    .ps-thumbs .img-placeholder { min-height: 70px; font-size: 0.75rem; }
+    .ps-options { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+    .ps-opt { padding: 8px 16px; border: 2px solid #c8ccd2; border-radius: 8px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+    .ps-opt:hover { border-color: #666; }
+    .ps-opt.selected { border-color: #1a56db; background: #eef3ff; font-weight: bold; }
+    .ps-opt:focus-visible { outline: 3px solid #1a56db; outline-offset: 2px; }
+    .ps-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: middle; border: 1px solid #999; }
+    .ps-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 10px 0; }
+    .ps-price-row .price { font-size: 1.8rem; }
+    .ps-offers { padding-left: 20px; line-height: 1.7; }
+    .ps-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+    .ps-specs { width: 100%; border-collapse: collapse; }
+    .ps-specs th, .ps-specs td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e0e3e8; vertical-align: top; }
+    .ps-specs th { width: 34%; background: #f5f6f8; }
+    .ps-section { margin: 36px 0; }
+    .ps-note { font-size: 0.85rem; color: #555; }
+    @media (max-width: 760px) {
+      .ps-layout { grid-template-columns: 1fr; }
+      .ps-main-img { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">ShopZone</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="mobiles.html">Mobiles</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="ps-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> &rsaquo;
+      <a href="mobiles.html">Mobiles</a> &rsaquo;
+      <span>Zenix X5 5G</span>
+    </nav>
+
+    <section class="ps-layout" aria-label="Product overview">
+      <div>
+        <div class="img-placeholder ps-main-img">Zenix X5 5G</div>
+        <div class="ps-thumbs">
+          <div class="img-placeholder">Front</div>
+          <div class="img-placeholder">Back</div>
+          <div class="img-placeholder">Side</div>
+          <div class="img-placeholder">In the box</div>
+        </div>
+      </div>
+
+      <article>
+        <span class="badge">Best Seller</span>
+        <h1>Zenix X5 5G Smartphone</h1>
+        <p class="rating" aria-label="Rated 4.4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734; 4.4 (2,318 ratings)</p>
+
+        <div class="ps-price-row">
+          <span class="price" id="ps-price">&#8377;24,999</span>
+          <span class="old-price" id="ps-old">&#8377;29,999</span>
+          <span class="badge" id="ps-off">17% off</span>
+        </div>
+        <p class="ps-note">Inclusive of all taxes. Sample data for a student project.</p>
+
+        <h2 class="section-title">Storage</h2>
+        <div class="ps-options" id="ps-storage" role="group" aria-label="Choose storage">
+          <button type="button" class="ps-opt selected" data-price="24999" data-old="29999">8 GB + 128 GB</button>
+          <button type="button" class="ps-opt" data-price="27999" data-old="33999">8 GB + 256 GB</button>
+          <button type="button" class="ps-opt" data-price="32999" data-old="39999">12 GB + 512 GB</button>
+        </div>
+
+        <h2 class="section-title">Colour</h2>
+        <div class="ps-options" id="ps-colour" role="group" aria-label="Choose colour">
+          <button type="button" class="ps-opt selected"><span class="ps-dot" style="background:#1c1f26"></span>Midnight Black</button>
+          <button type="button" class="ps-opt"><span class="ps-dot" style="background:#2f6fd6"></span>Ocean Blue</button>
+          <button type="button" class="ps-opt"><span class="ps-dot" style="background:#d9d4c7"></span>Sand Silver</button>
+        </div>
+
+        <h2 class="section-title">Offers</h2>
+        <ul class="ps-offers">
+          <li>Bank offer: &#8377;1,500 off on select credit cards (sample).</li>
+          <li>No-cost EMI from &#8377;2,084 per month for 12 months (sample).</li>
+          <li>Exchange your old phone and save up to &#8377;4,000 (sample).</li>
+          <li>Free delivery on orders above &#8377;499.</li>
+        </ul>
+
+        <div class="ps-actions">
+          <button type="button" class="btn">Add to Cart</button>
+          <button type="button" class="btn btn-outline">Buy Now</button>
+          <a class="btn btn-outline" href="mobiles.html">Back to Mobiles</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="ps-section" aria-labelledby="specs-title">
+      <h2 class="section-title" id="specs-title">Specifications</h2>
+      <table class="table ps-specs">
+        <tbody>
+          <tr><th scope="row">Display</th><td>16.94 cm (6.67 inch) AMOLED, 120 Hz refresh rate, 1080 x 2400 pixels</td></tr>
+          <tr><th scope="row">Rear camera</th><td>50 MP main + 8 MP ultra-wide + 2 MP macro</td></tr>
+          <tr><th scope="row">Front camera</th><td>16 MP selfie camera</td></tr>
+          <tr><th scope="row">Battery</th><td>5000 mAh with 33 W fast charging</td></tr>
+          <tr><th scope="row">Processor</th><td>Octa-core 2.4 GHz 5G processor</td></tr>
+          <tr><th scope="row">Operating system</th><td>Android 14</td></tr>
+          <tr><th scope="row">Warranty</th><td>1 year on the phone, 6 months on accessories</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ps-section" aria-labelledby="related-title">
+      <h2 class="section-title" id="related-title">Related products</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="img-placeholder">Nova S3 5G</div>
+          <h3>Nova S3 5G</h3>
+          <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9734; 4.2</p>
+          <p><span class="price">&#8377;18,999</span> <span class="old-price">&#8377;21,999</span></p>
+          <a class="btn btn-outline" href="mobiles.html">View Product</a>
+        </article>
+        <article class="card">
+          <div class="img-placeholder">Pixo Lite 4G</div>
+          <h3>Pixo Lite 4G</h3>
+          <p class="rating">&#9733;&#9733;&#9733;&#9734;&#9734; 3.9</p>
+          <p><span class="price">&#8377;9,499</span> <span class="old-price">&#8377;11,999</span></p>
+          <a class="btn btn-outline" href="mobiles.html">View Product</a>
+        </article>
+        <article class="card">
+          <div class="img-placeholder">Orbit Pro Max</div>
+          <h3>Orbit Pro Max</h3>
+          <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.6</p>
+          <p><span class="price">&#8377;44,999</span> <span class="old-price">&#8377;52,999</span></p>
+          <a class="btn btn-outline" href="mobiles.html">View Product</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; ShopZone &ndash; an educational project by Debuggerzz Coding Club. Not a real store.</p>
+      <p><a href="index.html">Back to Home</a> | <a href="mobiles.html">Back to Mobiles</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Small interactions: highlight the chosen option and update the price.
+    function inr(n) { return "\u20B9" + n.toLocaleString("en-IN"); }
+
+    document.querySelectorAll(".ps-options").forEach(function (group) {
+      group.addEventListener("click", function (e) {
+        var btn = e.target.closest(".ps-opt");
+        if (!btn) return;
+        group.querySelectorAll(".ps-opt").forEach(function (b) { b.classList.remove("selected"); });
+        btn.classList.add("selected");
+
+        if (group.id === "ps-storage") {
+          var price = Number(btn.dataset.price);
+          var old = Number(btn.dataset.old);
+          document.getElementById("ps-price").textContent = inr(price);
+          document.getElementById("ps-old").textContent = inr(old);
+          document.getElementById("ps-off").textContent = Math.round((old - price) / old * 100) + "% off";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

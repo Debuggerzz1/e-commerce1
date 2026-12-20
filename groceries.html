@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMart – Online Grocery</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; color: #333; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: white; padding: 16px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+    header h1 { font-size: 1.6rem; }
+    header h1 span { color: #ffeb3b; }
+    nav a {
+      color: white; text-decoration: none; margin-left: 24px;
+      font-weight: 500; transition: color .2s;
+    }
+    nav a:hover { color: #ffeb3b; }
+    .cart-btn {
+      background: #ffeb3b; color: #333; border: none;
+      padding: 10px 20px; border-radius: 25px;
+      font-weight: 700; cursor: pointer; font-size: 1rem;
+      transition: transform .2s;
+    }
+    .cart-btn:hover { transform: scale(1.05); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+        url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400&q=80') center/cover;
+      height: 280px; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: white;
+    }
+    .hero h2 { font-size: 2.4rem; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+    .hero p { font-size: 1.1rem; margin-top: 8px; }
+
+    /* Categories */
+    .categories {
+      display: flex; gap: 12px; padding: 20px 40px; flex-wrap: wrap;
+    }
+    .cat-chip {
+      background: white; border: 2px solid #e0e0e0; border-radius: 20px;
+      padding: 8px 18px; cursor: pointer; font-weight: 500;
+      transition: all .2s;
+    }
+    .cat-chip:hover, .cat-chip.active {
+      background: #2e7d32; color: white; border-color: #2e7d32;
+    }
+
+    /* Product Grid */
+    .section-title { padding: 10px 40px; font-size: 1.4rem; color: #2e7d32; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px; padding: 10px 40px 40px;
+    }
+    .card {
+      background: white; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .card img { width: 100%; height: 160px; object-fit: cover; }
+    .card-body { padding: 14px; }
+    .card-body h3 { font-size: 1rem; margin-bottom: 4px; }
+    .card-body .price { color: #2e7d32; font-weight: 700; font-size: 1.1rem; }
+    .card-body .unit { color: #888; font-size: .85rem; }
+    .add-btn {
+      width: 100%; margin-top: 10px; padding: 10px;
+      background: #2e7d32; color: white; border: none;
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    .add-btn:hover { background: #1b5e20; }
+
+    /* Cart Panel */
+    .cart-panel {
+      position: fixed; right: -400px; top: 0; width: 360px; height: 100%;
+      background: white; box-shadow: -4px 0 20px rgba(0,0,0,.15);
+      transition: right .3s; z-index: 200; padding: 24px; overflow-y: auto;
+    }
+    .cart-panel.open { right: 0; }
+    .cart-panel h2 { margin-bottom: 16px; }
+    .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .cart-item span { font-weight: 600; }
+    .cart-total { margin-top: 16px; font-size: 1.2rem; font-weight: 700; }
+    .close-cart { float: right; cursor: pointer; font-size: 1.4rem; border: none; background: none; }
+    .checkout-btn {
+      width: 100%; margin-top: 20px; padding: 14px;
+      background: #ff9800; color: white; border: none;
+      border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .checkout-btn:hover { background: #f57c00; }
+
+    /* Overlay */
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.4); z-index: 150;
+    }
+    .overlay.show { display: block; }
+
+    footer { text-align: center; padding: 20px; color: #888; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 Fresh<span>Mart</span></h1>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#deals">Deals</a>
+    <a href="#about">About</a>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h2>Fresh Groceries Delivered Daily 🥬</h2>
+    <p>Order by 8 PM, get it by morning!</p>
+  </div>
+</div>
+
+<div class="categories">
+  <div class="cat-chip active" onclick="filterCat('all',this)">All</div>
+  <div class="cat-chip" onclick="filterCat('bakery',this)">🍞 Bakery</div>
+  <div class="cat-chip" onclick="filterCat('dairy',this)">🥛 Dairy & Eggs</div>
+  <div class="cat-chip" onclick="filterCat('fruits',this)">🍌 Fruits</div>
+  <div class="cat-chip" onclick="filterCat='vegetables'">🥕 Vegetables</div>
+  <div class="cat-chip" onclick="filterCat('staples',this)">🌾 Staples</div>
+</div>
+
+<h2 class="section-title" id="products">Popular Products</h2>
+<div class="grid" id="productGrid"></div>
+
+<!-- Cart Panel -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <button class="close-cart" onclick="toggleCart()">✕</button>
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">Total: ₹0</div>
+  <button class="checkout-btn" onclick="checkout()">Checkout →</button>
+</div>
+
+<footer>&copy; 2026 FreshMart. All rights reserved.</footer>
+
+<script>
+const products = [
+  { name: "Whole Wheat Bread", price: 45, unit: "400g", cat: "bakery", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80" },
+  { name: "White Bread", price: 35, unit: "400g", cat: "bakery", img: "https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=400&q=80" },
+  { name: "Eggs (Dozen)", price: 85, unit: "12 pcs", cat: "dairy", img: "https://images.unsplash.com/photo-1582722872445-44dc5f772bb8?w=400&q=80" },
+  { name: "Bananas", price: 60, unit: "6 pcs", cat: "fruits", img: "https://images.unsplash.com/photo-1571501478200-72d69fa86835?w=400&q=80" },
+  { name: "Wheat Flour (Atta)", price: 220, unit: "5 kg", cat: "staples", img: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=80" },
+  { name: "Milk (Toned)", price: 66, unit: "500ml", cat: "dairy", img: "https://images.unsplash.com/photo-1550583724-b2692b8f8bcd?w=400&q=80" },
+  { name: "Tomatoes", price: 40, unit: "500g", cat: "vegetables", img: "https://images.unsplash.com/photo-1546094096-0df4bcaaa317?w=400&q=80" },
+  { name: "Onions", price: 35, unit: "1 kg", cat: "vegetables", img: "https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=400&q=80" },
+  { name: "Potatoes", price: 30, unit: "1 kg", cat: "vegetables", img: "https://images.unsplash.com/photo-1518717758736-27c831267d27?w=400&q=80" },
+  { name: "Butter", price: 560, unit: "500g", cat: "dairy", img: "https://images.unsplash.com/photo-1589984262416-d38e14f10693?w=400&q=80" },
+  { name: "Apples", price: 180, unit: "1 kg", cat: "fruits", img: "https://images.unsplash.com/photo-1560806887-1e4276431439?w=400&q=80" },
+  { name: "Sugar", price: 45, unit: "1 kg", cat: "staples", img: "https://images.unsplash.com/photo-1584909002051-fb975785e9c7?w=400&q=80" },
+];
+
+let cart = [];
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  products
+    .filter(p => filter === 'all' || p.cat === filter)
+    .forEach(p => {
+      grid.innerHTML += `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <div class="price">₹${p.price} <span class="unit">/ ${p.unit}</span></div>
+            <button class="add-btn" onclick="addToCart('${p.name}', ${p.price})">+ Add to Cart</button>
+          </div>
+        </div>`;
+    });
+}
+
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) existing.qty++;
+  else cart.push({ name, price, qty: 1 });
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+  const items = document.getElementById('cartItems');
+  items.innerHTML = cart.map(i =>
+    `<div class="cart-item"><span>${i.name} ×${i.qty}</span><span>₹${i.price * i.qty}</span></div>`
+  ).join('');
+  document.getElementById('cartTotal').textContent =
+    'Total: ₹' + cart.reduce((s, i) => s + i.price * i.qty, 0);
+}
+
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function checkout() {
+  alert('Order placed! Your groceries will be delivered by 9 AM. 🚚');
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+renderProducts();
+</script>
+</body>
+</html>   

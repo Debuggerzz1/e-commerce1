@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toys for Every Age | ShopZone</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-only styles for toys.html */
+    .age-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+    }
+    .age-tile {
+      padding: 1.25rem 0.5rem;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      font: inherit;
+      color: #1f2933;
+      cursor: pointer;
+    }
+    .age-tile strong { display: block; font-size: 1.75rem; }
+    .age-tile:nth-child(1) { background: #ffe3ec; }
+    .age-tile:nth-child(2) { background: #fff1b8; }
+    .age-tile:nth-child(3) { background: #d3f5e4; }
+    .age-tile:nth-child(4) { background: #dce8ff; }
+    .age-tile[aria-pressed="true"] { border-color: #1f2933; }
+    .age-tile:focus-visible { outline: 3px solid #1f2933; outline-offset: 3px; }
+
+    .toys-section { padding: 1.5rem 0; }
+    .toy-card { display: flex; flex-direction: column; gap: 0.5rem; }
+    .toy-card h3, .toy-card p { margin: 0; }
+    .toy-card .badge { align-self: flex-start; }
+    .toy-card .btn { margin-top: auto; }
+    .toy-card[hidden], .toys-section[hidden] { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">ShopZone</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="toys.html" aria-current="page">Toys</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1>Toys that make playtime count</h1>
+      <p>Pick an age group to find learning kits, board games and outdoor fun.</p>
+      <a class="btn" href="#shop-by-age">Shop by age</a>
+    </section>
+
+    <nav class="chips" aria-label="Toy categories">
+      <a href="#educational">Educational toys</a>
+      <a href="#board-games">Board games</a>
+      <a href="#outdoor">Outdoor toys</a>
+    </nav>
+
+    <section class="toys-section" id="shop-by-age">
+      <h2 class="section-title">Shop by age</h2>
+      <div class="age-tiles">
+        <button type="button" class="age-tile" data-filter="1-2" aria-pressed="false">
+          <strong>1–2</strong> years
+        </button>
+        <button type="button" class="age-tile" data-filter="3-5" aria-pressed="false">
+          <strong>3–5</strong> years
+        </button>
+        <button type="button" class="age-tile" data-filter="6-8" aria-pressed="false">
+          <strong>6–8</strong> years
+        </button>
+        <button type="button" class="age-tile" data-filter="9+" aria-pressed="false">
+          <strong>9+</strong> years
+        </button>
+      </div>
+      <p>
+        <button type="button" class="btn btn-outline" id="show-all">Show all toys</button>
+      </p>
+      <p id="filter-status" role="status">Showing all toys.</p>
+    </section>
+
+    <section class="toys-section" id="educational">
+      <h2 class="section-title">Educational toys</h2>
+      <div class="grid">
+        <article class="card toy-card" data-age="1-2">
+          <div class="img-placeholder">Wooden Shape Sorter</div>
+          <span class="badge">Bestseller</span>
+          <h3>Wooden Shape Sorter</h3>
+          <p>Age: 1–2 years</p>
+          <p class="rating">★ 4.7 out of 5 (214 ratings)</p>
+          <p><span class="price">₹449</span> <del class="old-price">₹599</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+
+        <article class="card toy-card" data-age="3-5">
+          <div class="img-placeholder">Alphabet Puzzle Set</div>
+          <span class="badge">25% off</span>
+          <h3>Alphabet Puzzle Set</h3>
+          <p>Age: 3–5 years</p>
+          <p class="rating">★ 4.5 out of 5 (168 ratings)</p>
+          <p><span class="price">₹299</span> <del class="old-price">₹399</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+
+        <article class="card toy-card" data-age="6-8">
+          <div class="img-placeholder">Junior Science Kit</div>
+          <span class="badge">New</span>
+          <h3>Junior Science Kit</h3>
+          <p>Age: 6–8 years</p>
+          <p class="rating">★ 4.4 out of 5 (92 ratings)</p>
+          <p><span class="price">₹899</span> <del class="old-price">₹1,199</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="toys-section" id="board-games">
+      <h2 class="section-title">Board games</h2>
+      <div class="grid">
+        <article class="card toy-card" data-age="3-5">
+          <div class="img-placeholder">Snakes and Ladders</div>
+          <span class="badge">Family pick</span>
+          <h3>Giant Snakes and Ladders</h3>
+          <p>Age: 3–5 years</p>
+          <p class="rating">★ 4.3 out of 5 (305 ratings)</p>
+          <p><span class="price">₹349</span> <del class="old-price">₹449</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+
+        <article class="card toy-card" data-age="6-8">
+          <div class="img-placeholder">Word Builder Game</div>
+          <span class="badge">Learn and play</span>
+          <h3>Word Builder Game</h3>
+          <p>Age: 6–8 years</p>
+          <p class="rating">★ 4.6 out of 5 (141 ratings)</p>
+          <p><span class="price">₹549</span> <del class="old-price">₹699</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+
+        <article class="card toy-card" data-age="9+">
+          <div class="img-placeholder">Chess Set</div>
+          <span class="badge">Classic</span>
+          <h3>Folding Chess Set</h3>
+          <p>Age: 9+ years</p>
+          <p class="rating">★ 4.8 out of 5 (420 ratings)</p>
+          <p><span class="price">₹499</span> <del class="old-price">₹650</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="toys-section" id="outdoor">
+      <h2 class="section-title">Outdoor toys</h2>
+      <div class="grid">
+        <article class="card toy-card" data-age="1-2">
+          <div class="img-placeholder">Push Ride-On Car</div>
+          <span class="badge">Top rated</span>
+          <h3>Push Ride-On Car</h3>
+          <p>Age: 1–2 years</p>
+          <p class="rating">★ 4.6 out of 5 (187 ratings)</p>
+          <p><span class="price">₹1,299</span> <del class="old-price">₹1,699</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+
+        <article class="card toy-card" data-age="6-8">
+          <div class="img-placeholder">Kids’ Cricket Set</div>
+          <span class="badge">Popular</span>
+          <h3>Kids’ Cricket Set</h3>
+          <p>Age: 6–8 years</p>
+          <p class="rating">★ 4.5 out of 5 (263 ratings)</p>
+          <p><span class="price">₹799</span> <del class="old-price">₹999</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+
+        <article class="card toy-card" data-age="9+">
+          <div class="img-placeholder">Badminton Set</div>
+          <span class="badge">20% off</span>
+          <h3>Badminton Set for Two</h3>
+          <p>Age: 9+ years</p>
+          <p class="rating">★ 4.2 out of 5 (119 ratings)</p>
+          <p><span class="price">₹639</span> <del class="old-price">₹799</del></p>
+          <button type="button" class="btn">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>ShopZone is an educational project made by students. Products and prices are sample data.</p>
+    <p><a href="index.html">Back to Home</a></p>
+  </footer>
+
+  <script>
+    // Show only the toys for the chosen age group
+    const tiles = document.querySelectorAll('.age-tile');
+    const cards = document.querySelectorAll('.toy-card');
+    const sections = document.querySelectorAll('#educational, #board-games, #outdoor');
+    const statusText = document.getElementById('filter-status');
+
+    function filterToys(age) {
+      cards.forEach(card => {
+        card.hidden = age !== 'all' && card.dataset.age !== age;
+      });
+      sections.forEach(section => {
+        section.hidden = !section.querySelector('.toy-card:not([hidden])');
+      });
+      tiles.forEach(tile => {
+        tile.setAttribute('aria-pressed', tile.dataset.filter === age);
+      });
+      statusText.textContent = age === 'all'
+        ? 'Showing all toys.'
+        : 'Showing toys for age ' + age + ' years.';
+    }
+
+    tiles.forEach(tile => {
+      tile.addEventListener('click', () => filterToys(tile.dataset.filter));
+    });
+    document.getElementById('show-all').addEventListener('click', () => filterToys('all'));
+
+    // Clicking a category link brings back all toys, so its section is visible
+    document.querySelectorAll('.chips a').forEach(link => {
+      link.addEventListener('click', () => filterToys('all'));
+    });
+  </script>
+
+</body>
+</html>
